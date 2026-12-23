@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiCo – Teniamoci in Contatto | MiCo Sport Volunteers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP HEADER BIANCO -->
+  <header class="top-header">
+    <div class="container top-header-inner">
+      <a href="#home" class="brand-logo" aria-label="MiCo Sport Volunteers Home">
+        <img src="assets/mico-logo.png" alt="Logo MiCo Sport Volunteers">
+      </a>
+
+      <div class="header-tagline">
+        <span>Insieme,<br>facciamo la differenza!</span>
+        <svg class="tagline-swoosh" viewBox="0 0 220 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 13C62 5 148 3 216 9" stroke="#D9251D" stroke-width="4" stroke-linecap="round"/>
+          <path d="M35 16C92 10 155 9 205 13" stroke="#1E9E4A" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <div>
+            <strong>1.000+</strong>
+            <span>Volontari</span>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 12 12 17 22 12"/>
+            <polyline points="2 17 12 22 22 17"/>
+          </svg>
+          <div>
+            <strong>18</strong>
+            <span>Gruppi collegati</span>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <div>
+            <strong>Eventi</strong>
+            <span>nazionali e internazionali</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Apri menu di navigazione">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- NAVBAR BLU NAVY -->
+  <nav class="main-navbar" id="mainNavbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="nav-link active">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Home
+      </a>
+      <a href="#chi-siamo" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Chi siamo
+      </a>
+      <a href="#eventi" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Eventi e opportunità
+      </a>
+      <a href="#diventa-volontario" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Diventa volontario
+      </a>
+      <a href="#richiedi-volontari" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h4"/><path d="M13 7h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-4"/><path d="M8 12l4 4 5-5"/><path d="M15 9l-3 3-3-3"/></svg>
+        Richiedi volontari
+      </a>
+      <a href="#news" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="12" y2="16"/></svg>
+        News
+      </a>
+      <a href="#risorse" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Risorse
+      </a>
+      <a href="#contatti" class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contatti
+      </a>
+      <button type="button" class="nav-donate-btn" id="openDonateModalNav">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Sostieni il Gruppo
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="home">
+    <img src="assets/hero-volontaria.jpg" alt="Volontaria MiCo con pettorina gialla davanti all'arco della maratona" class="hero-bg-photo">
+    <div class="hero-blue-gradient"></div>
+
+    <div class="container hero-content">
+      <div class="hero-text-box">
+        <h1>MiCo<br>Sport Volunteers</h1>
+        <h2>La community dei volontari per lo sport</h2>
+        <p>
+          Siamo una rete di volontari che condivide opportunità,
+          informazioni ed esperienze legate a maratone, campionati
+          europei e mondiali, grandi eventi multisport, sport invernali,
+          ciclismo, atletica e molto altro.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#eventi" class="btn-hero-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Scopri gli Eventi
+            <span class="chevron">›</span>
+          </a>
+          <a href="#community" class="btn-hero-white" id="heroCommunityBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0B3B8C" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Entra nella Community
+            <span class="wa-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="white" width="15" height="15"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.26.62.87 2.13.95 2.28.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.07.13.07.73-.17 1.41z"/></svg>
+            </span>
+          </a>
+          <button type="button" class="btn-hero-donate" id="openDonateModalHero">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Donazioni Gruppo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ONDA TRICOLORE IN BASSO A DESTRA -->
+    <svg class="hero-tricolor-wave" viewBox="0 0 650 135" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0 135C220 120 430 70 650 0V36C440 96 230 130 0 135Z" fill="#009246"/>
+      <path d="M0 135C230 130 440 96 650 36V78C450 122 240 135 0 135Z" fill="#FFFFFF"/>
+      <path d="M0 135C240 135 450 122 650 78V135H0Z" fill="#CE2B37"/>
+    </svg>
+  </section>
+
+  <!-- FASCIA 6 CARD BIANCHE -->
+  <section class="quick-cards-section">
+    <div class="container">
+      <div class="quick-cards-grid">
+        <a href="#chi-siamo" class="quick-card">
+          <div class="qc-icon blue">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <div class="qc-text">
+            <h3>La nostra<br>Community</h3>
+            <p>Persone, esperienza e passione</p>
+          </div>
+        </a>
+
+        <a href="#eventi" class="quick-card">
+          <div class="qc-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><rect x="7" y="13" width="3" height="3" fill="currentColor"/><rect x="14" y="13" width="3" height="3" fill="currentColor"/></svg>
+          </div>
+          <div class="qc-text">
+            <h3>Eventi e<br>Opportunità</h3>
+            <p>Tutte le iniziative in programma</p>
+          </div>
+        </a>
+
+        <a href="#diventa-volontario" class="quick-card">
+          <div class="qc-icon orange">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="13.5" cy="5.5" r="2.2"/><path d="M9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+          </div>
+          <div class="qc-text">
+            <h3>Diventa<br>Volontario</h3>
+            <p>Entra a far parte del nostro team</p>
+          </div>
+        </a>
+
+        <a href="#richiedi-volontari" class="quick-card">
+          <div class="qc-icon royal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11l-4 4-3-3"/><path d="M2 12l4-4 5 5 5-5 4 4"/><path d="M6 16l4 4 4-4 4 4"/></svg>
+          </div>
+          <div class="qc-text">
+            <h3>Richiedi<br>Volontari</h3>
+            <p>Sei un'organizzazione? Collabora con noi</p>
+          </div>
+        </a>
+
+        <a href="#risorse" class="quick-card">
+          <div class="qc-icon royal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div class="qc-text">
+            <h3>Risorse Utili</h3>
+            <p>Guide, documenti e materiali</p>
+          </div>
+        </a>
+
+        <a href="#news" class="quick-card">
+          <div class="qc-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </div>
+          <div class="qc-text">
+            <h3>News<br>e Avvisi</h3>
+            <p>Aggiornamenti dalla community</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRIGLIA PRINCIPALE INFERIORE -->
+  <main class="main-lower-section">
+    <div class="container lower-grid">
+
+      <!-- COLONNA SINISTRA: MISSIONE + DISCIPLINE -->
+      <div class="left-column">
+        <div class="mission-card" id="chi-siamo">
+          <div class="mission-target-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="white" stroke-width="2.5">
+              <circle cx="22" cy="26" r="16"/>
+              <circle cx="22" cy="26" r="10"/>
+              <circle cx="22" cy="26" r="4"/>
+              <line x1="22" y1="26" x2="39" y2="9"/>
+              <polyline points="32 9 39 9 39 16"/>
+            </svg>
+          </div>
+          <div class="mission-body">
+            <h2>La nostra missione</h2>
+            <p>
+              Mettere in rete volontari, organizzazioni ed eventi, creando
+              occasioni di crescita, amicizia e partecipazione, con i valori
+              del rispetto, della collaborazione e dello spirito di servizio.
+            </p>
+          </div>
+          <svg class="mission-runners-bg" viewBox="0 0 160 110" fill="currentColor" aria-hidden="true">
+            <circle cx="62" cy="24" r="9"/>
+            <path d="M56 36l-10 22 10 8-6 26h9l8-22 12 10v12h9V74l-13-12 4-16 14 7 4-8-22-11z"/>
+            <circle cx="115" cy="46" r="6"/>
+            <path d="M111 54l-7 15 7 5-4 18h6l5-15 8 7v8h6V80l-9-8 3-11 9 5 3-6-15-7z" opacity="0.65"/>
+            <circle cx="142" cy="54" r="5"/>
+            <path d="M139 61l-5 12 5 4-3 15h5l4-12 7 5v7h5V82l-7-6 2-9 7 4 2-5-12-6z" opacity="0.45"/>
+          </svg>
+        </div>
+
+        <!-- BANNER 7 DISCIPLINE CON SFONDO MONTAGNE INNEVATE -->
+        <div class="disciplines-banner">
+          <div class="disciplines-bg-overlay"></div>
+          <div class="disciplines-row">
+            <a href="#eventi" class="disc-item" data-filter="Maratona">
+              <div class="disc-circle blue">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="13.5" cy="5.5" r="2.2"/><path d="M9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+              </div>
+              <span>Maratone</span>
+            </a>
+
+            <a href="#eventi" class="disc-item" data-filter="Campionati">
+              <div class="disc-circle gold">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+              </div>
+              <span>Campionati<br>Europei e Mondiali</span>
+            </a>
+
+            <a href="#eventi" class="disc-item" data-filter="Grande evento">
+              <div class="disc-circle green">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              </div>
+              <span>Grandi<br>Eventi</span>
+            </a>
+
+            <a href="#eventi" class="disc-item" data-filter="Sport invernali">
+              <div class="disc-circle cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
+              </div>
+              <span>Sport<br>Invernali</span>
+            </a>
+
+            <a href="#eventi" class="disc-item" data-filter="Ciclismo">
+              <div class="disc-circle darkblue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+              </div>
+              <span>Ciclismo</span>
+            </a>
+
+            <a href="#eventi" class="disc-item" data-filter="Atletica">
+              <div class="disc-circle red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </div>
+              <span>Atletica</span>
+            </a>
+
+            <a href="#eventi" class="disc-item" data-filter="all">
+              <div class="disc-circle slate">
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
+              </div>
+              <span>e molto<br>altro</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLONNA DESTRA: PROSSIMI EVENTI (CARICATI DINAMICAMENTE DA SUPABASE O FALLBACK) -->
+      <aside class="events-panel" id="eventi">
+        <div class="events-header">
+          <div class="events-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#003882" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <h2>Prossimi eventi</h2>
+          </div>
+          <a href="#eventi" class="view-all-link" id="resetEventFilterLink">Vedi tutti gli eventi <span>→</span></a>
+        </div>
+
+        <div class="events-list" id="publicEventsList">
+          <article class="event-row" data-category="Maratona">
+            <img src="assets/event-marathon.webp" alt="Milano Marathon davanti al Duomo" class="event-thumb">
+            <div class="event-info">
+              <h3>Milano Marathon</h3>
+              <div class="event-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0052B4" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  12 aprile 2027
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="#0052B4"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                  Milano
+                </span>
+              </div>
+            </div>
+            <button type="button" class="btn-event-apply" data-event="Milano Marathon" data-date="12 aprile 2027" data-place="Milano">Cerca volontari</button>
+          </article>
+
+          <article class="event-row" data-category="Sport invernali">
+            <img src="assets/event-winter.webp" alt="Evento Sport Invernali a Madonna di Campiglio" class="event-thumb">
+            <div class="event-info">
+              <h3>Evento Sport Invernali</h3>
+              <div class="event-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0052B4" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  20 – 28 febbraio 2027
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="#0052B4"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                  Madonna di Campiglio (TN)
+                </span>
+              </div>
+            </div>
+            <button type="button" class="btn-event-apply" data-event="Evento Sport Invernali" data-date="20 – 28 febbraio 2027" data-place="Madonna di Campiglio (TN)">Cerca volontari</button>
+          </article>
+
+          <article class="event-row" data-category="Ciclismo">
+            <img src="assets/event-cycling.webp" alt="Gran Fondo di Lombardia a Bergamo" class="event-thumb">
+            <div class="event-info">
+              <h3>Gran Fondo di Lombardia</h3>
+              <div class="event-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0052B4" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  9 maggio 2027
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="#0052B4"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                  Bergamo
+                </span>
+              </div>
+            </div>
+            <button type="button" class="btn-event-apply" data-event="Gran Fondo di Lombardia" data-date="9 maggio 2027" data-place="Bergamo">Cerca volontari</button>
+          </article>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- SEZIONI DEDICATE PER TUTTE LE VOCI DEL MENU E DELLE CARD -->
+    <div class="container info-sections-grid">
+      <article class="info-box" id="diventa-volontario">
+        <div>
+          <div class="info-box-tag orange">VOLONTARIATO</div>
+          <h2>Diventa volontario</h2>
+          <p>
+            Vuoi partecipare come volontario alle prossime manifestazioni sportive? Entra a far parte della rete MiCo per ricevere aggiornamenti sulle opportunità disponibili, i turni e le modalità di accreditamento.
+          </p>
+        </div>
+        <button type="button" class="btn-card-action green" id="openGeneralVolunteerModal">Manifesta disponibilità</button>
+      </article>
+
+      <article class="info-box" id="richiedi-volontari">
+        <div>
+          <div class="info-box-tag blue">ORGANIZZATORI</div>
+          <h2>Richiedi volontari</h2>
+          <p>
+            Sei un comitato organizzatore, una società sportiva o un ente pubblico? Collabora con la community MiCo Sport Volunteers per coinvolgere volontari esperti e formati nei tuoi eventi.
+          </p>
+        </div>
+        <button type="button" class="btn-card-action blue" id="openOrgRequestModal">Invia richiesta evento</button>
+      </article>
+
+      <article class="info-box" id="news">
+        <div>
+          <div class="info-box-tag cyan">COMUNICAZIONI</div>
+          <h2>News e avvisi</h2>
+          <p id="publicNewsContainer">
+            Qui vengono pubblicati gli aggiornamenti ufficiali della community, le convocazioni per gli eventi confermati e le comunicazioni logistiche approvate dalla responsabile.
+          </p>
+        </div>
+        <div class="info-box-status">
+          Aggiornamenti gestiti tramite Console Amministrativa.
+        </div>
+      </article>
+
+      <article class="info-box" id="risorse">
+        <div>
+          <div class="info-box-tag green">DOCUMENTAZIONE</div>
+          <h2>Risorse utili</h2>
+          <p id="publicResourcesContainer">
+            Vademecum del volontario sportivo, regolamenti, linee guida sulla sicurezza, indicazioni su divise, accrediti e materiali informativi a disposizione dei partecipanti.
+          </p>
+        </div>
+        <div class="info-box-status">
+          Materiali verificati dalla responsabile MiCo.
+        </div>
+      </article>
+    </div>
+
+    <!-- SEZIONE COMMUNITY & CONTATTI -->
+    <div class="container" id="community">
+      <section class="community-banner" id="contatti">
+        <div class="community-banner-text">
+          <div class="info-box-tag green">CONTATTI E COMMUNITY</div>
+          <h2>Teniamoci in Contatto</h2>
+          <p>
+            La community MiCo Sport Volunteers coordina oltre 1.000 volontari e 18 gruppi collegati in tutta Italia. Per informazioni generali, proposte di collaborazione o accesso all'area di coordinamento:
+          </p>
+        </div>
+        <div class="community-banner-actions">
+          <a href="console-admin.html" class="btn-outline-navy">Area Amministrativa</a>
+          <a href="#home" class="btn-top-link">Torna all'inizio ↑</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/mico-logo.png" alt="Logo MiCo Sport Volunteers">
+        <div>
+          <strong>MiCo – Teniamoci in Contatto</strong>
+          <span>SPORT VOLUNTEERS · Portale v17</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#chi-siamo">Chi siamo</a>
+        <a href="#eventi">Eventi</a>
+        <a href="#diventa-volontario">Diventa volontario</a>
+        <a href="#richiedi-volontari">Richiedi volontari</a>
+        <a href="#contatti">Contatti</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALE CANDIDATURA VOLONTARIO (CON SALVATAGGIO REALE SU SUPABASE SE CONFIGURATO) -->
+  <div class="donate-modal-backdrop" id="volunteerModal" role="dialog" aria-modal="true" aria-labelledby="volModalTitle">
+    <div class="donate-modal-card">
+      <button type="button" class="donate-close-btn" id="closeVolunteerModal" aria-label="Chiudi finestra candidatura">✕</button>
+      <div class="donate-badge">CANDIDATURA VOLONTARIO</div>
+      <h2 id="volModalTitle">Disponibilità Volontario</h2>
+      <p class="donate-desc" id="volModalSubtitle">Compila i dati essenziali per manifestare la tua disponibilità.</p>
+
+      <div id="volBackendWarning" class="demo-notice-box" style="margin-bottom: 14px;">
+        <strong>Modalità anteprima locale</strong>
+        <p>Inserisci <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code> in <code>config.js</code> per attivare la trasmissione reale al database.</p>
+      </div>
+
+      <form id="volunteerApplicationForm" class="modal-form">
+        <input type="hidden" id="volEventTitle" value="Disponibilità generale">
+        <div class="form-field">
+          <label for="volFullName">Nome e Cognome *</label>
+          <input type="text" id="volFullName" required maxlength="80" placeholder="Es. Mario Rossi">
+        </div>
+        <div class="form-field">
+          <label for="volEmail">Email *</label>
+          <input type="email" id="volEmail" required maxlength="100" placeholder="nome@esempio.it">
+        </div>
+        <div class="form-field">
+          <label for="volPhone">Telefono / WhatsApp</label>
+          <input type="tel" id="volPhone" maxlength="30" placeholder="Es. +39 333 0000000">
+        </div>
+        <div class="form-field">
+          <label for="volCity">Città di residenza</label>
+          <input type="text" id="volCity" maxlength="60" placeholder="Es. Milano">
+        </div>
+        <div class="form-field checkbox-field">
+          <input type="checkbox" id="volPrivacyCheck" required>
+          <label for="volPrivacyCheck">Dichiaro di aver preso visione dell'informativa sul trattamento dei dati personali per il coordinamento volontari MiCo. *</label>
+        </div>
+        <button type="submit" class="btn-close-primary" id="volSubmitBtn">Invia disponibilità</button>
+        <p id="volFormFeedback" class="form-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE RICHIESTA ORGANIZZAZIONI -->
+  <div class="donate-modal-backdrop" id="orgModal" role="dialog" aria-modal="true" aria-labelledby="orgModalTitle">
+    <div class="donate-modal-card">
+      <button type="button" class="donate-close-btn" id="closeOrgModal" aria-label="Chiudi finestra organizzazioni">✕</button>
+      <div class="donate-badge">COLLABORAZIONE ORGANIZZATORI</div>
+      <h2 id="orgModalTitle">Richiedi Volontari per il tuo Evento</h2>
+      <p class="donate-desc">Invia i dettagli essenziali della manifestazione alla responsabile MiCo.</p>
+
+      <div id="orgBackendWarning" class="demo-notice-box" style="margin-bottom: 14px;">
+        <strong>Modalità anteprima locale</strong>
+        <p>Inserisci <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code> in <code>config.js</code> per ricevere le richieste in console.</p>
+      </div>
+
+      <form id="orgRequestForm" class="modal-form">
+        <div class="form-field">
+          <label for="orgName">Ente / Società Organizzatrice *</label>
+          <input type="text" id="orgName" required maxlength="100" placeholder="Es. ASD Sport Milano">
+        </div>
+        <div class="form-field">
+          <label for="orgContact">Referente *</label>
+          <input type="text" id="orgContact" required maxlength="80" placeholder="Nome e Cognome">
+        </div>
+        <div class="form-field">
+          <label for="orgEmail">Email istituzionale *</label>
+          <input type="email" id="orgEmail" required maxlength="100" placeholder="info@organizzazione.it">
+        </div>
+        <div class="form-field">
+          <label for="orgEventName">Nome evento e data indicativa *</label>
+          <input type="text" id="orgEventName" required maxlength="120" placeholder="Es. Corsa di Primavera - 15 maggio 2027">
+        </div>
+        <div class="form-field checkbox-field">
+          <input type="checkbox" id="orgPrivacyCheck" required>
+          <label for="orgPrivacyCheck">Acconsento al trattamento dei dati di contatto ai fini della valutazione della richiesta. *</label>
+        </div>
+        <button type="submit" class="btn-close-primary" id="orgSubmitBtn">Invia richiesta</button>
+        <p id="orgFormFeedback" class="form-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE DONAZIONI GRUPPO VOLONTARI -->
+  <div class="donate-modal-backdrop" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle">
+    <div class="donate-modal-card">
+      <button type="button" class="donate-close-btn" id="closeDonateModal" aria-label="Chiudi finestra donazioni">✕</button>
+      <div class="donate-badge" id="donateBadgeStatus">SOSTIENI I VOLONTARI</div>
+      <h2 id="donateModalTitle">Contribuisci alle attività di MiCo Sport Volunteers</h2>
+      <p class="donate-desc">
+        Il tuo contributo aiuta il gruppo a coprire spese organizzative, trasferte, pettorine, materiali logistici e attività di coordinamento dei volontari negli eventi sportivi.
+      </p>
+
+      <div class="donate-amounts">
+        <button type="button" class="amt-btn active" data-amount="5">5 €</button>
+        <button type="button" class="amt-btn" data-amount="10">10 €</button>
+        <button type="button" class="amt-btn" data-amount="20">20 €</button>
+        <button type="button" class="amt-btn" data-amount="50">50 €</button>
+      </div>
+
+      <div class="donate-custom-row">
+        <label for="customDonationAmount">Importo selezionato (€):</label>
+        <input type="number" id="customDonationAmount" min="1" step="1" value="5" placeholder="Es. 15">
+      </div>
+
+      <div class="donate-actions" id="donateActionContainer">
+        <button type="button" class="btn-paypal-disabled" disabled aria-disabled="true">
+          Donazione (<span id="selectedAmtLabel">5 €</span>) — Collegamento PayPal in attesa di verifica
+        </button>
+      </div>
+
+      <p class="donate-note" id="donateConfigNote">
+        Per attivare il pagamento reale, inserisci l'handle <code>PAYPAL_ME_HANDLE</code> verificato dalla responsabile nel file <code>config.js</code>.
+      </p>
+    </div>
+  </div>
+
+  <!-- SDK UFFICIALE SUPABASE (CDN) + CONFIG + SCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

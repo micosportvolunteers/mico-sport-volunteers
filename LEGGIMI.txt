@@ -1,0 +1,20 @@
+MiCo – Teniamoci in Contatto | Pacchetto Portale v17
+
+CONTENUTO DELL'ARCHIVIO (v17)
+- index.html: homepage pubblica completa con tutte le sezioni collegate, filtri per disciplina e moduli interattivi di candidatura volontari, richiesta organizzazioni e donazioni.
+- console-admin.html: console amministrativa dotata di autenticazione Supabase con verifica obbligatoria del profilo attivo nella tabella public.profiles e separazione dei permessi tra 'admin' e 'collaborator'.
+- schema_supabase.sql: script SQL idempotente (rieseguibile senza errori) aggiornato alla v17 con audit_log in sola scrittura tramite trigger server-side SECURITY DEFINER.
+- config.js: file di configurazione unico dove inserire SUPABASE_URL, SUPABASE_ANON_KEY, PAYPAL_ME_HANDLE e WHATSAPP_INVITE_URL.
+- style.css e script.js: foglio di stile responsive e logica applicativa con fallback automatico in modalità anteprima locale.
+- assets/: logo ufficiale MiCo, fotografia hero della volontaria e immagini degli eventi.
+
+CORREZIONI APPLICATE NELLA v17
+1. Registro attività (public.audit_log) non più scrivibile manualmente da client o collaboratori: revocati i permessi INSERT/UPDATE/DELETE ai ruoli anon/authenticated ed eliminata qualsiasi policy di INSERT. Le righe di audit vengono generate esclusivamente dai trigger SECURITY DEFINER lato database.
+2. Idempotenza completa dello script SQL: aggiunti drop policy if exists e drop trigger if exists prima di ogni creazione, rendendo schema_supabase.sql rieseguibile senza errori.
+3. Rimossa ogni chiamata di scrittura diretta su audit_log in console-admin.html.
+
+PROCEDURA DI ATTIVAZIONE
+1. Eseguire il collaudo visivo completo su PC e smartphone aprendo index.html e console-admin.html.
+2. Creare un progetto Supabase (regione UE) ed eseguire schema_supabase.sql nell'SQL Editor.
+3. Censire l'utente della responsabile in Authentication -> Users e inserirlo in public.profiles con role = 'admin' e is_active = true.
+4. Compilare config.js con le chiavi pubbliche Supabase (e l'eventuale handle PayPal verificato) prima di pubblicare su Cloudflare Pages.

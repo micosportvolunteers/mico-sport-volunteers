@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#063d7d">
+<title>MiCo | Area amministrativa</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#06366f;--blue:#0873c6;--pale:#edf5fc;--line:#d8e5f1;--ink:#092b5a}
+body{background:#f2f7fc;color:var(--ink)}
+.admin-head{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px clamp(15px,3vw,42px);gap:20px}
+.admin-brand{display:flex;align-items:center;gap:15px}.admin-brand img{width:205px;max-height:70px;object-fit:contain}.admin-brand span{border-left:1px solid var(--line);padding-left:15px;font-weight:800;color:var(--navy)}
+.head-actions{display:flex;align-items:center;gap:12px}.public-link{color:var(--blue);font-weight:800;text-decoration:none}.admin-user{display:flex;align-items:center;gap:9px;background:#edf5fc;padding:8px 12px;border-radius:30px;font-weight:700;font-size:13px}.avatar{width:30px;height:30px;border-radius:50%;background:#0873c6;color:#fff;display:grid;place-items:center}
+.role-chip{font-size:11px;font-weight:800;padding:3px 8px;border-radius:12px;background:#dbeafe;color:#1e40af;text-transform:uppercase}
+.role-chip.admin{background:#dcfce7;color:#166534}
+.login-gate{max-width:440px;margin:48px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 12px 35px #0a376014}
+.login-gate h1{font-size:22px;color:var(--navy);margin:0 0 8px}.login-gate p{font-size:13px;color:#5a7188;margin:0 0 18px;line-height:1.45}
+.admin-shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 95px)}
+.sidebar{background:linear-gradient(180deg,#073d7b,#052d5c);color:white;padding:22px 14px}
+.side-label{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:#a8c8e8;font-weight:800;padding:12px 12px 7px}
+.side-nav{display:grid;gap:5px}.side-nav button{border:0;background:transparent;color:#eaf4ff;text-align:left;padding:12px 13px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px}.side-nav button .ico{width:22px;text-align:center;font-size:18px}.side-nav button:hover,.side-nav button.active{background:#0873c6;color:white}
+.side-bottom{margin-top:30px;border-top:1px solid #ffffff2a;padding:17px 10px;color:#d4e7f8;font-size:12px;line-height:1.45}
+.admin-content{padding:clamp(18px,3vw,38px);max-width:1500px;width:100%;margin:0 auto}
+.crumb{color:#66809a;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:6px 0 18px}.page-heading h1{font-size:clamp(25px,3vw,34px);margin:0;color:var(--navy)}.page-heading p{margin:6px 0 0;color:#627991;font-size:14px}
+.primary{border:0;background:#14ad31;color:#fff;border-radius:8px;padding:12px 16px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px #0b81301c}.primary:hover{background:#0b9627}.secondary{border:1px solid #b9d1e6;background:white;color:#07539a;border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer}
+.demo-banner{display:flex;gap:11px;align-items:flex-start;background:#fff8df;border:1px solid #efd98b;color:#715a17;padding:13px 15px;border-radius:10px;font-size:13px;line-height:1.4;margin:16px 0 20px}.demo-banner b{display:block;margin-bottom:2px}
+.demo-banner.live{background:#e7f8ed;border-color:#9ae6b4;color:#14532d}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 4px 12px #0a37600a}.metric-top{display:flex;justify-content:space-between;align-items:center;color:#637c95;font-size:12px;font-weight:700}.metric-icon{width:37px;height:37px;border-radius:10px;background:#e8f3fc;display:grid;place-items:center;font-size:20px}.metric strong{display:block;font-size:29px;color:var(--navy);margin:8px 0 2px}.metric small{color:#70869c}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px;margin-bottom:16px;box-shadow:0 4px 12px #0a376008}
+.view{display:none}.view.active{display:block}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e8eff6;font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6b8197}td{color:#294764}.empty-state{text-align:center;padding:35px 18px;color:#6b8197;background:#f8fbfe;border:1px dashed #c9d9e8;border-radius:9px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#385572}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd9e7;border-radius:8px;padding:11px;font:inherit;color:#173b60;background:#fff}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#061b35a8;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:14px;padding:23px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #00152b55}
+.pill-status{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800;background:#e0f2fe;color:#0369a1}
+.pill-status.pub{background:#dcfce7;color:#15803d}
+.btn-mini{padding:5px 9px;font-size:11px;font-weight:700;border-radius:6px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;margin-right:4px}
+.btn-mini.approve{background:#169C3F;color:#fff;border-color:#169C3F}
+.btn-mini.danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+@media(max-width:900px){.admin-shell{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="admin-head">
+ <div class="admin-brand"><img src="assets/mico-logo.png" alt="MiCo Sport Volunteers"><span>AREA AMMINISTRATIVA</span></div>
+ <div class="head-actions">
+   <a class="public-link" href="index.html">↗ Portale pubblico</a>
+   <div class="admin-user" id="userBadge"><span class="avatar">M</span> <span id="userEmailLabel">Non autenticato</span> <span class="role-chip" id="userRoleChip" style="display:none"></span></div>
+   <button type="button" class="secondary" id="logoutBtn" style="display:none">Esci</button>
+ </div>
+</header>
+
+<!-- SCHERMATA DI LOGIN REALE CON VERIFICA PROFILO -->
+<section class="login-gate" id="loginGate" style="display:none">
+  <h1>Accesso Riservato Staff MiCo</h1>
+  <p>Inserisci le credenziali registrate su Supabase. L'accesso è consentito esclusivamente agli utenti censiti e attivi nella tabella <code>public.profiles</code>.</p>
+  <form id="adminLoginForm" class="form-grid" style="grid-template-columns:1fr">
+    <div class="field"><label for="loginEmail">Email autorizzata</label><input type="email" id="loginEmail" required></div>
+    <div class="field"><label for="loginPassword">Password</label><input type="password" id="loginPassword" required></div>
+    <button type="submit" class="primary" style="width:100%">Accedi alla console</button>
+    <p id="loginFeedback" style="font-size:12px;color:#b91c1c;font-weight:700"></p>
+  </form>
+</section>
+
+<div class="admin-shell" id="adminShell">
+<aside class="sidebar">
+ <div class="side-label">Gestione community</div>
+ <nav class="side-nav" aria-label="Navigazione amministrazione">
+  <button class="active" data-view="dashboard"><span class="ico">▦</span> Dashboard</button>
+  <button data-view="events"><span class="ico">▣</span> Eventi</button>
+  <button data-view="requests"><span class="ico">✚</span> Richieste organizzazioni</button>
+  <button data-view="applications" id="navAppsBtn"><span class="ico">☷</span> Candidature volontari</button>
+  <button data-view="audit" id="navAuditBtn"><span class="ico">🛡</span> Registro attività</button>
+  <button data-view="settings"><span class="ico">⚙</span> Configurazione</button>
+ </nav>
+ <div class="side-bottom">MiCo – Teniamoci in Contatto<br>SPORT VOLUNTEERS · v17<br><br><span id="sidebarModeNote">Modalità locale (config.js vuoto)</span></div>
+</aside>
+
+<main class="admin-content">
+ <section class="view active" id="view-dashboard">
+  <div class="crumb">MiCo / Area amministrativa</div>
+  <div class="page-heading"><div><h1>Console di Coordinamento</h1><p>Controllo accessi basato su ruolo (Admin / Collaboratore) e flusso di approvazione eventi.</p></div><button class="primary" data-open-event>＋ Nuovo evento</button></div>
+  <div class="demo-banner" id="modeBanner"><span>ⓘ</span><div><b id="modeBannerTitle">Modalità locale dimostrativa</b><span id="modeBannerDesc">Compila SUPABASE_URL e SUPABASE_ANON_KEY in config.js per attivare login reale, verifica profili e database RLS.</span></div></div>
+
+  <div class="metric-grid">
+   <div class="metric"><div class="metric-top">EVENTI TOTALI <span class="metric-icon">📅</span></div><strong id="statEventsCount">0</strong><small>Nel sistema</small></div>
+   <div class="metric"><div class="metric-top">RICHIESTE ORGANIZZAZIONI <span class="metric-icon">🤝</span></div><strong id="statRequestsCount">0</strong><small>Ricevute</small></div>
+   <div class="metric"><div class="metric-top">CANDIDATURE VOLONTARI <span class="metric-icon">🙋</span></div><strong id="statAppsCount">—</strong><small>Riservate ad Admin</small></div>
+   <div class="metric"><div class="metric-top">COMMUNITY <span class="metric-icon">👥</span></div><strong>1.000+</strong><small>Rete volontari MiCo</small></div>
+  </div>
+ </section>
+
+ <section class="view" id="view-events">
+  <div class="crumb">MiCo / Eventi</div>
+  <div class="page-heading"><div><h1>Eventi e opportunità</h1><p id="eventsRoleHint">Solo gli eventi approvati con stato "pubblicato" appaiono nella homepage pubblica.</p></div><button class="primary" data-open-event>＋ Nuovo evento</button></div>
+  <section class="panel"><div id="events-table" class="empty-state">Nessun evento presente.</div></section>
+ </section>
+
+ <section class="view" id="view-requests">
+  <div class="crumb">MiCo / Organizzazioni</div>
+  <div class="page-heading"><div><h1>Richieste delle organizzazioni</h1><p>Richieste ricevute dal portale pubblico.</p></div></div>
+  <section class="panel"><div id="requests-table" class="empty-state">Nessuna richiesta ricevuta.</div></section>
+ </section>
+
+ <section class="view" id="view-applications">
+  <div class="crumb">MiCo / Volontari</div>
+  <div class="page-heading"><div><h1>Candidature volontari</h1><p>Accesso riservato esclusivamente al ruolo responsabile (<code>admin</code>).</p></div></div>
+  <section class="panel"><div id="applications-table" class="empty-state">Nessuna candidatura disponibile.</div></section>
+ </section>
+
+ <section class="view" id="view-audit">
+  <div class="crumb">MiCo / Sicurezza</div>
+  <div class="page-heading"><div><h1>Registro attività (Audit Log)</h1><p>Tracciamento delle operazioni amministrative riservato alla responsabile.</p></div></div>
+  <section class="panel"><div id="audit-table" class="empty-state">Nessuna operazione registrata.</div></section>
+ </section>
+
+ <section class="view" id="view-settings">
+  <div class="crumb">MiCo / Configurazione</div>
+  <div class="page-heading"><div><h1>Stato collegamento servizi e ruoli</h1><p>Verifica dei parametri impostati in <code>config.js</code> e del profilo attivo.</p></div></div>
+  <section class="panel" id="configStatusPanel"></section>
+ </section>
+</main>
+</div>
+
+<!-- MODALE CREAZIONE EVENTO -->
+<div class="modal-backdrop" id="event-modal" role="dialog" aria-modal="true">
+ <div class="modal">
+  <h2>Nuovo Evento</h2>
+  <form id="event-form" style="margin-top:14px">
+   <div class="form-grid">
+    <div class="field full"><label for="event-name">Titolo evento *</label><input id="event-name" required maxlength="90" placeholder="Es. Milano Marathon 2027"></div>
+    <div class="field"><label for="event-date">Data (testo leggibile) *</label><input id="event-date" required maxlength="50" placeholder="Es. 12 aprile 2027"></div>
+    <div class="field"><label for="event-place">Località *</label><input id="event-place" required maxlength="70" placeholder="Es. Milano"></div>
+    <div class="field"><label for="event-type">Categoria</label><select id="event-type"><option>Maratona</option><option>Ciclismo</option><option>Sport invernali</option><option>Atletica</option><option>Grande evento</option><option>Campionati</option></select></div>
+    <div class="field"><label for="event-status">Stato pubblicazione</label><select id="event-status"><option value="bozza">Bozza (nascosto)</option><option value="in_revisione">In revisione</option><option value="pubblicato" id="optPublishStatus">Pubblicato (solo Admin)</option></select></div>
+   </div>
+   <div class="form-actions"><button type="button" class="secondary" id="cancel-event">Annulla</button><button type="submit" class="primary">Salva evento</button></div>
+  </form>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const cfg = window.MICO_CONFIG || {};
+  const hasSupabase = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase);
+  const sb = hasSupabase ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+
+  const loginGate = document.getElementById('loginGate');
+  const adminShell = document.getElementById('adminShell');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const userEmailLabel = document.getElementById('userEmailLabel');
+  const userRoleChip = document.getElementById('userRoleChip');
+
+  let currentUser = null;
+  let currentRole = 'demo';
+  let localEvents = [];
+
+  const navButtons = [...document.querySelectorAll('[data-view]')];
+  function showView(name) {
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+    navButtons.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  }
+  navButtons.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+
+  function renderConfigStatus() {
+    document.getElementById('configStatusPanel').innerHTML = `
+      <p style="font-size:14px;line-height:1.7">
+        <strong>Database & Login Supabase:</strong> ${hasSupabase ? 'Configurato (' + escapeHtml(cfg.SUPABASE_URL) + ')' : 'Non ancora configurato (inserire chiavi in config.js)'}<br>
+        <strong>Ruolo profilo attivo:</strong> ${escapeHtml(currentRole)}<br>
+        <strong>Donazioni PayPal.me:</strong> ${cfg.PAYPAL_ME_HANDLE ? 'Attivo (' + escapeHtml(cfg.PAYPAL_ME_HANDLE) + ')' : 'Disattivato in sicurezza'}<br>
+        <strong>Link Community WhatsApp:</strong> ${cfg.WHATSAPP_INVITE_URL ? 'Configurato' : 'Non impostato'}
+      </p>
+    `;
+  }
+
+  // VERIFICA RIGOROSA DEL PROFILO E DEL RUOLO DOPO AUTENTICAZIONE SUPABASE
+  async function verifyProfileAndActivate(user) {
+    const { data: profile, error } = await sb
+      .from('profiles')
+      .select('role, is_active, full_name')
+      .eq('id', user.id)
+      .single();
+
+    if (error || !profile || !profile.is_active || !['admin', 'collaborator'].includes(profile.role)) {
+      await sb.auth.signOut();
+      adminShell.style.display = 'none';
+      loginGate.style.display = 'block';
+      document.getElementById('loginFeedback').textContent =
+        'Accesso negato: questo account non è censito o attivo nella tabella profiles.';
+      return;
+    }
+
+    currentUser = user;
+    currentRole = profile.role;
+
+    loginGate.style.display = 'none';
+    adminShell.style.display = 'grid';
+    userEmailLabel.textContent = profile.full_name || user.email;
+    logoutBtn.style.display = 'inline-block';
+
+    userRoleChip.style.display = 'inline-block';
+    userRoleChip.textContent = currentRole === 'admin' ? 'Admin Responsabile' : 'Collaboratore';
+    if (currentRole === 'admin') userRoleChip.classList.add('admin');
+
+    // Applica restrizioni UI coerenti con le policy RLS per i collaboratori
+    if (currentRole !== 'admin') {
+      document.getElementById('navAppsBtn').style.display = 'none';
+      document.getElementById('navAuditBtn').style.display = 'none';
+      document.getElementById('optPublishStatus').disabled = true;
+      document.getElementById('eventsRoleHint').textContent =
+        'Ruolo Collaboratore: puoi creare o modificare eventi in stato Bozza o In revisione. La pubblicazione finale spetta alla responsabile Admin.';
+    }
+
+    document.getElementById('sidebarModeNote').textContent = `Connesso a Supabase (${currentRole})`;
+    const banner = document.getElementById('modeBanner');
+    banner.classList.add('live');
+    document.getElementById('modeBannerTitle').textContent = `Sessione autenticata verificata — Ruolo: ${currentRole.toUpperCase()}`;
+    document.getElementById('modeBannerDesc').textContent = 'Permessi applicati sia lato interfaccia sia tramite policy Row Level Security su PostgreSQL.';
+
+    renderConfigStatus();
+    await loadAllFromSupabase();
+  }
+
+  if (sb) {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) {
+      adminShell.style.display = 'none';
+      loginGate.style.display = 'block';
+    } else {
+      await verifyProfileAndActivate(session.user);
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('loginFeedback').textContent = '';
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error || !data.user) {
+        document.getElementById('loginFeedback').textContent = 'Credenziali non valide.';
+      } else {
+        await verifyProfileAndActivate(data.user);
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await sb.auth.signOut();
+      location.reload();
+    });
+  } else {
+    userEmailLabel.textContent = 'Modalità Demo Locale';
+    renderConfigStatus();
+    renderAllLocal();
+  }
+
+  // Il registro audit è gestito esclusivamente dai trigger server-side SECURITY DEFINER su PostgreSQL
+
+  async function loadAllFromSupabase() {
+    const evPromise = sb.from('events').select('*').order('created_at', { ascending: false });
+    const reqPromise = sb.from('organization_requests').select('*').order('created_at', { ascending: false });
+    const appPromise = currentRole === 'admin'
+      ? sb.from('volunteer_applications').select('*').order('created_at', { ascending: false })
+      : Promise.resolve({ data: null });
+    const auditPromise = currentRole === 'admin'
+      ? sb.from('audit_log').select('*').order('created_at', { ascending: false }).limit(50)
+      : Promise.resolve({ data: null });
+
+    const [evRes, reqRes, appRes, auditRes] = await Promise.all([evPromise, reqPromise, appPromise, auditPromise]);
+
+    const events = evRes.data || [];
+    const reqs = reqRes.data || [];
+    const apps = appRes.data || [];
+    const audits = auditRes.data || [];
+
+    document.getElementById('statEventsCount').textContent = events.length;
+    document.getElementById('statRequestsCount').textContent = reqs.length;
+    document.getElementById('statAppsCount').textContent = currentRole === 'admin' ? apps.length : 'Riservato';
+
+    renderEventsTable(events, true);
+    renderRequestsTable(reqs);
+    if (currentRole === 'admin') {
+      renderAppsTable(apps);
+      renderAuditTable(audits);
+    }
+  }
+
+  function renderAllLocal() {
+    document.getElementById('statEventsCount').textContent = localEvents.length;
+    renderEventsTable(localEvents, false);
+  }
+
+  function renderEventsTable(list, isLive) {
+    const host = document.getElementById('events-table');
+    if (!list.length) {
+      host.className = 'empty-state';
+      host.textContent = 'Nessun evento inserito. Usa "+ Nuovo evento" per iniziare.';
+      return;
+    }
+    host.className = 'table-wrap';
+    host.innerHTML = `<table><thead><tr><th>Titolo</th><th>Data</th><th>Località</th><th>Categoria</th><th>Stato</th>${isLive && currentRole === 'admin' ? '<th>Azioni Admin</th>' : ''}</tr></thead><tbody>` +
+      list.map(x => `<tr>
+        <td><b>${escapeHtml(x.title)}</b></td>
+        <td>${escapeHtml(x.event_date_label || '')}</td>
+        <td>${escapeHtml(x.location || '')}</td>
+        <td>${escapeHtml(x.category || '')}</td>
+        <td><span class="pill-status ${x.status === 'pubblicato' ? 'pub' : ''}">${escapeHtml(x.status)}</span></td>
+        ${isLive && currentRole === 'admin' ? `<td>
+          ${x.status !== 'pubblicato' ? `<button class="btn-mini approve" onclick="window.updateEventStatus('${x.id}', 'pubblicato')">Pubblica</button>` : `<button class="btn-mini" onclick="window.updateEventStatus('${x.id}', 'bozza')">Metti in bozza</button>`}
+          <button class="btn-mini danger" onclick="window.deleteEvent('${x.id}')">Elimina</button>
+        </td>` : ''}
+      </tr>`).join('') + '</tbody></table>';
+  }
+
+  window.updateEventStatus = async (id, newStatus) => {
+    if (!sb || currentRole !== 'admin') return;
+    await sb.from('events').update({ status: newStatus, approved_by: currentUser.id }).eq('id', id);
+    await loadAllFromSupabase();
+  };
+
+  window.deleteEvent = async (id) => {
+    if (!sb || currentRole !== 'admin') return;
+    if (!confirm('Confermi l\'eliminazione definitiva di questo evento?')) return;
+    await sb.from('events').delete().eq('id', id);
+    await loadAllFromSupabase();
+  };
+
+  function renderRequestsTable(list) {
+    const host = document.getElementById('requests-table');
+    if (!list.length) return;
+    host.className = 'table-wrap';
+    host.innerHTML = '<table><thead><tr><th>Organizzazione</th><th>Referente</th><th>Email</th><th>Evento</th><th>Stato</th></tr></thead><tbody>' +
+      list.map(r => `<tr><td><b>${escapeHtml(r.organization_name)}</b></td><td>${escapeHtml(r.contact_person)}</td><td>${escapeHtml(r.email)}</td><td>${escapeHtml(r.event_name)}</td><td>${escapeHtml(r.status)}</td></tr>`).join('') + '</tbody></table>';
+  }
+
+  function renderAppsTable(list) {
+    const host = document.getElementById('applications-table');
+    if (!list.length) return;
+    host.className = 'table-wrap';
+    host.innerHTML = '<table><thead><tr><th>Volontario</th><th>Email</th><th>Telefono</th><th>Città</th><th>Evento</th></tr></thead><tbody>' +
+      list.map(a => `<tr><td><b>${escapeHtml(a.full_name)}</b></td><td>${escapeHtml(a.email)}</td><td>${escapeHtml(a.phone || '-')}</td><td>${escapeHtml(a.city || '-')}</td><td>${escapeHtml(a.event_title)}</td></tr>`).join('') + '</tbody></table>';
+  }
+
+  function renderAuditTable(list) {
+    const host = document.getElementById('audit-table');
+    if (!list.length) return;
+    host.className = 'table-wrap';
+    host.innerHTML = '<table><thead><tr><th>Data/Ora</th><th>Operatore</th><th>Azione</th><th>Tabella</th></tr></thead><tbody>' +
+      list.map(l => `<tr><td>${escapeHtml(new Date(l.created_at).toLocaleString('it-IT'))}</td><td>${escapeHtml(l.actor_email || '-')}</td><td><b>${escapeHtml(l.action)}</b></td><td>${escapeHtml(l.target_table)}</td></tr>`).join('') + '</tbody></table>';
+  }
+
+  const modal = document.getElementById('event-modal');
+  document.querySelectorAll('[data-open-event]').forEach(b => b.addEventListener('click', () => {
+    showView('events');
+    modal.classList.add('open');
+  }));
+  document.getElementById('cancel-event').addEventListener('click', () => modal.classList.remove('open'));
+
+  document.getElementById('event-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let statusVal = document.getElementById('event-status').value;
+    if (sb && currentRole !== 'admin' && statusVal === 'pubblicato') {
+      statusVal = 'in_revisione';
+    }
+    const payload = {
+      title: document.getElementById('event-name').value.trim(),
+      event_date_label: document.getElementById('event-date').value.trim(),
+      location: document.getElementById('event-place').value.trim(),
+      category: document.getElementById('event-type').value,
+      status: statusVal,
+      created_by: currentUser ? currentUser.id : null
+    };
+    if (!payload.title) return;
+
+    if (sb) {
+      await sb.from('events').insert([payload]);
+      await loadAllFromSupabase();
+    } else {
+      localEvents.unshift(payload);
+      renderAllLocal();
+    }
+    e.target.reset();
+    modal.classList.remove('open');
+  });
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+});
+</script>
+</body></html>
